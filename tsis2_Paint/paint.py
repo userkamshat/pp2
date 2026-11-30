@@ -514,6 +514,36 @@ while running:
             pygame.draw.rect(
                 screen, BLACK, rect, 1
             )
+def load_canvas():
+    folder = "saved_images"
+
+    if not os.path.exists(folder):
+        return None
+
+    files = [
+        file for file in os.listdir(folder)
+        if file.endswith(".png")
+    ]
+
+    if not files:
+        return None
+
+    #recent
+    latest_file = max(
+        files,
+        key=lambda file: os.path.getmtime(
+            os.path.join(folder, file)
+        )
+    )
+
+    #loading images
+    path = os.path.join(folder, latest_file)
+
+    image = pygame.image.load(path)
+
+    canvas.blit(image, (0, 0))
+
+    return latest_file
 
     # Status information
     status = small_font.render(
@@ -590,3 +620,38 @@ while running:
 # =====================================
 
 pygame.quit()
+
+
+#tsis2
+
+
+def load_canvas():
+    folder = "saved_images"
+
+    if not os.path.exists(folder):
+        return None
+
+    files = [
+        file for file in os.listdir(folder)
+        if file.endswith(".png")
+    ]
+
+    if not files:
+        return None
+
+    #recent
+    latest_file = max(
+        files,
+        key=lambda file: os.path.getmtime(
+            os.path.join(folder, file)
+        )
+    )
+
+    #loading images
+    path = os.path.join(folder, latest_file)
+
+    image = pygame.image.load(path)
+
+    canvas.blit(image, (0, 0))
+
+    return latest_file
